@@ -42,3 +42,195 @@
     </footer>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sababou Design - Solutions Digitales</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            color: #333;
+        }
+
+        header {
+            background: #20232a;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        nav a {
+            color: #61dafb;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 2rem 1rem;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        footer {
+            text-align: center;
+            background: #20232a;
+            color: white;
+            padding: 1rem;
+        }
+
+        /* --- Section Solutions --- */
+        #solutions {
+            background: linear-gradient(135deg, #0077b6, #0096c7);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-radius: 8px;
+        }
+
+        .solution-card {
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem;
+            display: inline-block;
+            width: 270px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            vertical-align: top;
+            transition: transform 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: scale(1.05);
+        }
+
+        .solution-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .solution-card h3 {
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background-color: #0077b6;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #005f8e;
+        }
+
+        @media (max-width: 768px) {
+            .solution-card {
+                width: 90%;
+                margin: 1rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo Sababou" width="120">
+        <h1>Sababou Design</h1>
+        <p>Des solutions digitales modernes pour entreprises et professionnels</p>
+        <nav>
+            <a href="#about">À propos</a>
+            <a href="#services">Services</a>
+            <a href="#solutions">Solutions Pro</a>
+            <a href="#ads">Promotions</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>À propos</h2>
+        <p>Sababou Design développe des solutions web, mobiles et logicielles pour faciliter la gestion des entreprises, cabinets et commerces.</p>
+    </section>
+
+    <section id="services">
+        <h2>Nos services</h2>
+        <ul>
+            <li>Création de sites web et applications mobiles</li>
+            <li>Design graphique professionnel</li>
+            <li>Optimisation SEO & marketing digital</li>
+        </ul>
+    </section>
+
+    <!-- 💼 Section Solutions professionnelles -->
+    <section id="solutions">
+        <h2>Nos Solutions Professionnelles</h2>
+        <p>Des logiciels modernes adaptés à vos besoins métiers.</p>
+
+        <div class="solution-card">
+            <img src="gestion-cabinet.jpg" alt="Gestion de cabinet">
+            <h3>Gestion de Cabinet</h3>
+            <p>Logiciel complet pour la gestion des patients, rendez-vous, dossiers et paiements (cabinet médical, juridique, etc.).</p>
+            <a href="#contact" class="btn">Demander une démo</a>
+        </div>
+
+        <div class="solution-card">
+            <a href="demo-stock.html" class="btn">Voir la démo</a>
+            <img src="gestion-stock.jpg" alt="Gestion de stock">
+            <h3>Gestion de Stock</h3>
+            <p>Suivez vos produits, ventes, fournisseurs et inventaires en temps réel avec nos outils efficaces.</p>
+            <a href="#contact" class="btn">Découvrir</a>
+        </div>
+
+        <div class="solution-card">
+            <img src="facturation.jpg" alt="Facturation">
+            <h3>Facturation & Comptabilité</h3>
+            <p>Créez vos factures, gérez vos clients et vos paiements en toute simplicité.</p>
+            <a href="#contact" class="btn">Essayer</a>
+        </div>
+
+        <div class="solution-card">
+            <img src="crm.jpg" alt="CRM">
+            <h3>CRM & Gestion clients</h3>
+            <p>Centralisez vos contacts, suivez les ventes et automatisez vos campagnes marketing.</p>
+            <a href="#contact" class="btn">Voir plus</a>
+        </div>
+    </section>
+
+    <!-- 🔥 Section Publicité -->
+    <section id="ads">
+        <h2>Offres spéciales</h2>
+        <p>Profitez de nos promotions limitées sur nos solutions digitales.</p>
+        <div class="solution-card">
+            <img src="promo1.jpg" alt="Offre spéciale">
+            <h3>Pack Entreprise</h3>
+            <p>Site web + logo + solution de gestion dès 250 000 FCFA.</p>
+            <a href="#contact" class="btn">Commander</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contactez-nous</h2>
+        <p>📧 Email : <a href="mailto:contact@sababou.com">contact@sababou.com</a></p>
+        <p>📞 Téléphone : +225 07 00 00 00</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sababou Design. Tous droits réservés.</p>
+        <a href="demo-cabinet.html" class="btn">Voir la démo Gestion de Cabinet</a>
+    </footer>
+</body>
+</html>

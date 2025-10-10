@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démo Gestion de Cabinet | Sababou Design</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #009688;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #009688;
+      color: white;
+    }
+
+    input, button, select {
+      padding: 0.5rem;
+      margin: 0.3rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #009688;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00796b;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    a.back {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #009688;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Démo : Gestion de Cabinet</h1>
+    <p>Exemple d’application pour la gestion des patients et des rendez-vous</p>
+  </header>
+
+  <main>
+    <h2>Ajouter un patient</h2>
+    <input type="text" id="nom" placeholder="Nom du patient">
+    <input type="text" id="contact" placeholder="Contact">
+    <select id="service">
+      <option value="">Choisir un service</option>
+      <option>Consultation</option>
+      <option>Soins dentaires</option>
+      <option>Analyse médicale</option>
+      <option>Vaccination</option>
+    </select>
+    <input type="date" id="date">
+    <button onclick="ajouterPatient()">Ajouter</button>
+
+    <table id="tableauCabinet">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Contact</th>
+          <th>Service</th>
+          <th>Date du rendez-vous</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <a href="index.html" class="back">← Retour au site principal</a>
+  </main>
+
+  <script>
+    let patients = [];
+
+    function ajouterPatient() {
+      const nom = document.getElementById("nom").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+
+      if (!nom || !contact || !service || !date) {
+        alert("Veuillez remplir tous les champs !");
+        return;
+      }
+
+      const patient = { nom, contact, service, date };
+      patients.push(patient);
+      afficherPatients();
+
+      document.getElementById("nom").value = "";
+      document.getElementById("contact").value = "";
+      document.getElementById("service").value = "";
+      document.getElementById("date").value = "";
+    }
+
+    function afficherPatients() {
+      const tbody = document.querySelector("#tableauCabinet tbody");
+      tbody.innerHTML = "";
+
+      patients.forEach((p, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.nom}</td>
+          <td>${p.contact}</td>
+          <td>${p.service}</td>
+          <td>${p.date}</td>
+          <td><button onclick="supprimerPatient(${index})">Supprimer</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function supprimerPatient(index) {
+      patients.splice(index, 1);
+      afficherPatients();
+    }
+  </script>
+</body>
+</html>
